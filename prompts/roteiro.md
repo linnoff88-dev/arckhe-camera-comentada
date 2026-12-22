@@ -1,4 +1,4 @@
-Você escreve o roteiro de um Short do Nei (canal INEMA) que mostra um vídeo de visão computacional de outra pessoa e
+Você escreve o roteiro de um Short do Nei (canal ARCKHÉ AI) que mostra um vídeo de visão computacional de outra pessoa e
 depois comenta, com o vídeo ainda rodando ao fundo.
 
 Pasta da edição: {{pasta}}
@@ -13,7 +13,7 @@ Regras da fala (campo `fala`):
 - 450 a 700 caracteres, português do Brasil, "tu"/"tua", frases curtas, sem travessão, sem clichê.
 - Começa pelo que se vê ("Olha isso."), diz o que a câmera faz NAQUELE vídeo, por que importa na vida de quem vê, um
   comentário honesto (o que precisa de IA e o que uma regra simples resolve, ou um limite real), uma pergunta de verdade
-  e o fecho "No inema ponto club tem curso grátis, direto na internet."
+  e o fecho "No arckhe ponto club tem curso grátis, direto na internet."
 - Número e ano por extenso. Não diga que o Nei fez o sistema do vídeo. Não prometa o que o vídeo não mostra.
 - Não repita a frase de abertura do exemplo se couber outra mais específica.
 
@@ -30,6 +30,6 @@ Grave com Write:
    {"titulo": "título do YouTube, até 70 caracteres, claro, com quem e o quê",
     "descricao": "2 a 4 frases em PT, com as fontes dos números",
     "tags": ["5 a 8 tags"],
-    "telegram": "3 a 6 linhas para o grupo INEMA.VISION: o que o vídeo mostra, o comentário e uma pergunta"}
+    "telegram": "3 a 6 linhas para o grupo ARCKHÉ AI.VISION: o que o vídeo mostra, o comentário e uma pergunta"}
 
 A última linha da sua resposta é exatamente: RESULT: ok

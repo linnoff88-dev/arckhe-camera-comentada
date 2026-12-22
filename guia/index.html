@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Câmera comentada: o vídeo original e depois o comentário, todo dia — ARCKHÉ AI</title>
+<link rel="icon" href="https://linnoff88-dev.github.io/arckhe-camera-comentada/capa/favicon.ico" type="image/x-icon">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Sora,'Segoe UI',system-ui,sans-serif;background:#0a0a14;color:#e8e6e0;min-height:100vh;line-height:1.6}
+.hero{background:radial-gradient(ellipse at 30% 20%,#1a1a2e 0%,#0a0a14 70%);padding:3rem 1.5rem;text-align:center;border-bottom:1px solid #26263a}
+.hero h1{font-size:2.3rem;background:linear-gradient(135deg,#6C67BD,#697B93);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#AA85B1;margin:1rem auto;max-width:700px}
+.nav{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding:1rem}
+.nav a{color:#697B93;text-decoration:none;padding:.5rem 1rem;border:1px solid #26263a;border-radius:8px}
+.nav a:hover{border-color:#6C67BD;color:#6C67BD}
+.wrap{max-width:860px;margin:0 auto;padding:2rem 1.5rem}
+.wrap h2{color:#6C67BD;font-size:1.3rem;margin:1.8rem 0 .8rem;border-bottom:1px solid #26263a;padding-bottom:.4rem}
+.wrap h3{color:#AA85B1;font-size:1.05rem;margin:1rem 0 .5rem}
+.wrap p{margin:.8rem 0}
+.wrap strong{color:#AA85B1}
+.wrap a{color:#697B93}
+.wrap ul,.wrap ol{margin:.8rem 0 .8rem 1.3rem}
+.wrap li{margin:.4rem 0}
+pre{background:#14141f;border:1px solid #26263a;border-radius:8px;padding:1rem;overflow-x:auto;margin:1rem 0;font-size:.85rem;color:#d8b4fe}
+code{background:#1a1a2e;padding:.1rem .3rem;border-radius:4px;color:#AA85B1;font-size:.9em}
+table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.88rem}
+th{background:#14141f;color:#6C67BD;text-align:left;padding:.6rem;border:1px solid #26263a}
+td{padding:.6rem;border:1px solid #26263a;color:#c7c2d0}
+img{max-width:100%;height:auto;border-radius:8px;margin:1rem 0}
+.rodape{text-align:center;padding:2rem;color:#6b6880;font-size:.85rem}
+.rodape a{color:#697B93}
+</style>
+</head>
+<body>
+<div class="hero"><h1>Câmera comentada: o vídeo original e depois o comentário, todo dia</h1><p>Todo dia pega o vídeo mais novo do canal [OpenViewer](https://www.tiktok.com/@openviewer) (ou o anterior que ainda não</p></div>
+<div class="nav"><a href="https://linnoff88-dev.github.io/arckhe-camera-comentada/">Início</a><a href="https://linnoff88-dev.github.io/arckhe-camera-comentada/guia/">Guia</a></div>
+<div class="wrap">
+<h1>Câmera comentada: o vídeo original e depois o comentário, todo dia</h1>
+<h2>O que é</h2>
+<p>Todo dia pega o vídeo mais novo do canal <a href="https://www.tiktok.com/@openviewer">OpenViewer</a> (ou o anterior que ainda não</p>
+<p>saiu), mostra o original por alguns segundos e depois o Nei comenta com o vídeo rodando ao fundo. Publica no YouTube</p>
+<p>(lives1 e lives3) e no grupo ARCKHÉ AI.VISION do Telegram. O vídeo comentado é do seu autor; o link dele vai na descrição.</p>
+<p>Usa o <a href="https://github.com/linnoff88-dev/arckhe-reelcomenta">reelcomenta</a> para a montagem, o estúdio do HeyGen pela assinatura para</p>
+<p>o avatar, <code>claude -p</code> para o roteiro e a revisão, <code>yt-pubx</code> para o YouTube.</p>
+<h2>O processo, do início ao fim</h2>
+<p>1. ⚙️ Timer diário chama <code>python3 diario.py</code></p>
+<p>2. ⚙️ Lista o canal (TikTok; a listagem falha às vezes, então guarda a última boa) e escolhe o mais novo sem usar</p>
+<p>3. ⚙️ <code>reelcomenta.py novo</code>: baixa o original</p>
+<p>4. 🤖 <code>claude -p</code> escreve <code>roteiro.yaml</code> e <code>post.json</code> (<code>prompts/roteiro.md</code>)</p>
+<p>5. 🤖 Outro <code>claude -p</code> revisa o roteiro; reprovou, reescreve uma vez; reprovou de novo, para e avisa</p>
+<p>6. ⚙️ Avatar no estúdio do HeyGen, montagem, abertura com o original e áudio a -14 LUFS</p>
+<p>7. 🤖 <code>claude -p</code> revisor olha os quadros do vídeo final</p>
+<p>8. ⚙️ Publica em lives1 e lives3 e responde no tópico do ARCKHÉ AI.VISION; avisa no bot v3</p>
+<p>9. 🧠 Se parar, o aviso diz o motivo; <code>python3 diario.py</code> retoma de onde parou</p>
+<p><code>python3 diario.py --status</code> mostra o que já saiu. <code>--so-video</code> monta sem publicar.</p>
+<h2>Instalação</h2>
+<pre>
+cp deploy/camera-comentada.{service,timer} ~/.config/systemd/user/
+systemctl --user daemon-reload &amp;&amp; systemctl --user enable --now camera-comentada.timer
+</pre>
+<p>Precisa do <code>reelcomenta</code>, <code>explicavideos</code>, <code>cardshorts</code>, <code>yt-pubx</code> e <code>telegramtopicosindex</code> na mesma máquina.</p>
+<p><code>channel_id.txt</code> é o identificador do canal no TikTok; <code>config.json</code> tem canais, grupo e segundos do original.</p>
+<p>Teste: <code>python3 -m unittest tests.test_diario</code>.</p>
+<h2>Limite</h2>
+<p>Republicar trecho de outro criador, mesmo comentado, pode render aviso de conteúdo reutilizado ou reclamação de</p>
+<p>direitos no YouTube. Se o autor pedir, tire o vídeo.</p>
+</div>
+<div class="rodape">ARCKHÉ AI · <a href="https://github.com/linnoff88-dev/arckhe-camera-comentada">arckhe-camera-comentada</a></div>
+</body>
+</html>

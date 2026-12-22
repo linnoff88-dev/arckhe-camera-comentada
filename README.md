@@ -4,9 +4,9 @@
 
 Todo dia pega o vídeo mais novo do canal [OpenViewer](https://www.tiktok.com/@openviewer) (ou o anterior que ainda não
 saiu), mostra o original por alguns segundos e depois o Nei comenta com o vídeo rodando ao fundo. Publica no YouTube
-(lives1 e lives3) e no grupo INEMA.VISION do Telegram. O vídeo comentado é do seu autor; o link dele vai na descrição.
+(lives1 e lives3) e no grupo ARCKHÉ AI.VISION do Telegram. O vídeo comentado é do seu autor; o link dele vai na descrição.
 
-Usa o [reelcomenta](https://github.com/inematds/reelcomenta) para a montagem, o estúdio do HeyGen pela assinatura para
+Usa o [reelcomenta](https://github.com/linnoff88-dev/arckhe-reelcomenta) para a montagem, o estúdio do HeyGen pela assinatura para
 o avatar, `claude -p` para o roteiro e a revisão, `yt-pubx` para o YouTube.
 
 ## O processo, do início ao fim
@@ -18,7 +18,7 @@ o avatar, `claude -p` para o roteiro e a revisão, `yt-pubx` para o YouTube.
 5. 🤖 Outro `claude -p` revisa o roteiro; reprovou, reescreve uma vez; reprovou de novo, para e avisa
 6. ⚙️ Avatar no estúdio do HeyGen, montagem, abertura com o original e áudio a -14 LUFS
 7. 🤖 `claude -p` revisor olha os quadros do vídeo final
-8. ⚙️ Publica em lives1 e lives3 e responde no tópico do INEMA.VISION; avisa no bot v3
+8. ⚙️ Publica em lives1 e lives3 e responde no tópico do ARCKHÉ AI.VISION; avisa no bot v3
 9. 🧠 Se parar, o aviso diz o motivo; `python3 diario.py` retoma de onde parou
 
 `python3 diario.py --status` mostra o que já saiu. `--so-video` monta sem publicar.

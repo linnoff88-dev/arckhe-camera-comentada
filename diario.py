@@ -157,7 +157,7 @@ def publicar_youtube(p, atual, post):
     for canal in CFG["canais"]:
         if canal in atual["urls"]:
             continue
-        desc = post["descricao"].strip() + f"\n\nVídeo original comentado: {atual['link']}\nCursos gratuitos: https://inema.club"
+        desc = post["descricao"].strip() + f"\n\nVídeo original comentado: {atual['link']}\nCursos gratuitos: https://arckhe"
         out = rodar(["yt-pubx", "publicar", p / "final.mp4", "--canal", canal, "--title", post["titulo"][:95],
                      "--description", desc, "--tags", ",".join(post["tags"]), "--sem-thumb", "--sem-legenda",
                      "--privacy", "public", "--avulso-ok"], timeout=1800, saida=True)

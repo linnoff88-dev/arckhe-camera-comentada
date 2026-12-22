@@ -1,7 +1,7 @@
 {
   "perfil": "openviewer",
   "canais": ["lives1", "lives3"],
-  "grupo": "INEMA.VISION",
+  "grupo": "ARCKHÉ AI.VISION",
   "titulo_topico": "Câmera comentada - O que a IA está vendo hoje",
   "segundos_original": 7,
   "modelo": "claude-sonnet-5-5"
